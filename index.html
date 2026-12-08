@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaptive Learning Programming System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>CodeLearn</h2>
+        <div>
+            <a href="#home">Home</a>
+            <a href="#courses">Courses</a>
+            <a href="#quiz">Quiz</a>
+            <a href="#progress">Progress</a>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <h1>Adaptive Learning Programming System</h1>
+        <p>Learn programming at your own speed.</p>
+        <a href="#courses" class="btn">Start Learning</a>
+    </section>
+
+    <section class="container" id="courses">
+        <h2>Programming Courses</h2>
+
+        <div class="courses">
+            <div class="card">
+                <h3>Python</h3>
+                <p>Learn Python from basic to advanced.</p>
+                <button onclick="openLesson('Python')">Start Course</button>
+            </div>
+
+            <div class="card">
+                <h3>C++</h3>
+                <p>Learn object-oriented programming.</p>
+                <button onclick="openLesson('C++')">Start Course</button>
+            </div>
+
+            <div class="card">
+                <h3>Java</h3>
+                <p>Understand Java programming concepts.</p>
+                <button onclick="openLesson('Java')">Start Course</button>
+            </div>
+        </div>
+        <p id="lessonMessage"></p>
+    </section>
+
+    <section class="container quiz-section" id="quiz">
+        <h2>Programming Quiz</h2>
+        <p>Answer questions to test your knowledge.</p>
+
+        <h3 id="level">Current Level: Beginner</h3>
+        <h3 id="question">What is Python?</h3>
+
+        <div id="options">
+            <button onclick="checkAnswer(0)">A programming language</button>
+            <button onclick="checkAnswer(1)">An operating system</button>
+            <button onclick="checkAnswer(2)">A web browser</button>
+        </div>
+
+        <p id="result"></p>
+        <p id="score">Score: 0</p>
+        <button onclick="nextQuestion()" class="next-btn">Next Question</button>
+    </section>
+
+    <section class="container" id="progress">
+        <h2>My Learning Progress</h2>
+        <div class="progress-card">
+            <h3 id="progressLevel">Beginner Level</h3>
+            <p id="progressScore">Quiz Score: 0</p>
+            <p id="progressStatus">Keep learning and practicing!</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 CodeLearn | Adaptive Learning Programming System</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
