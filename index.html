@@ -4,83 +4,305 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adaptive Learning Programming System</title>
+
+    <title>CodeLearn | Adaptive Learning System</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
+    <!-- NAVIGATION -->
     <nav class="navbar">
-        <h2>CodeLearn</h2>
-        <div>
-            <a href="#home">Home</a>
-            <a href="#courses">Courses</a>
-            <a href="#quiz">Quiz</a>
-            <a href="#progress">Progress</a>
+
+        <h2 class="logo">CodeLearn</h2>
+
+        <div class="nav-links">
+            <button onclick="showPage('home')">Home</button>
+            <button onclick="showPage('dashboard')">Dashboard</button>
+            <button onclick="showPage('courses')">Courses</button>
+            <button onclick="showPage('python-lab')">Coding Lab</button>
+            <button onclick="showPage('quiz')">Quiz</button>
         </div>
+
     </nav>
 
-    <section class="hero" id="home">
-        <h1>Adaptive Learning Programming System</h1>
-        <p>Learn programming at your own speed.</p>
-        <a href="#courses" class="btn">Start Learning</a>
-    </section>
 
-    <section class="container" id="courses">
-        <h2>Programming Courses</h2>
+    <!-- HOME PAGE -->
+    <section class="page active" id="home">
 
-        <div class="courses">
-            <div class="card">
-                <h3>Python</h3>
-                <p>Learn Python from basic to advanced.</p>
-                <button onclick="openLesson('Python')">Start Course</button>
+        <div class="hero">
+
+            <div class="hero-content">
+
+                <p class="tagline">WELCOME TO CODELEARN</p>
+
+                <h1>Learn Programming.<br>
+                    Practice Coding.<br>
+                    Improve Every Day.</h1>
+
+                <p>
+                    An Adaptive Learning Programming System
+                    designed to help students learn programming
+                    at their own pace.
+                </p>
+
+                <button class="primary-btn"
+                    onclick="showPage('courses')">
+                    Start Learning
+                </button>
+
+                <button class="secondary-btn"
+                    onclick="showPage('dashboard')">
+                    View Dashboard
+                </button>
+
             </div>
 
-            <div class="card">
-                <h3>C++</h3>
-                <p>Learn object-oriented programming.</p>
-                <button onclick="openLesson('C++')">Start Course</button>
+        </div>
+
+        <div class="container">
+
+            <h2>What You Can Do</h2>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <h3>Learn Concepts</h3>
+                    <p>Understand programming concepts step by step.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Practice Coding</h3>
+                    <p>Write and execute Python programs.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Test Your Skills</h3>
+                    <p>Improve your knowledge through adaptive quizzes.</p>
+                </div>
+
             </div>
 
-            <div class="card">
-                <h3>Java</h3>
-                <p>Understand Java programming concepts.</p>
-                <button onclick="openLesson('Java')">Start Course</button>
+        </div>
+
+    </section>
+
+
+    <!-- DASHBOARD PAGE -->
+    <section class="page" id="dashboard">
+
+        <div class="container">
+
+            <h1>Student Dashboard</h1>
+
+            <p class="page-description">
+                Track your learning progress and performance.
+            </p>
+
+            <div class="dashboard-grid">
+
+                <div class="dashboard-card">
+                    <h3>Current Level</h3>
+                    <p id="progressLevel">Beginner Level</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Quiz Score</h3>
+                    <p id="progressScore">Quiz Score: 0</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Learning Status</h3>
+                    <p id="progressStatus">
+                        Keep learning and practicing!
+                    </p>
+                </div>
+
             </div>
-        </div>
-        <p id="lessonMessage"></p>
-    </section>
 
-    <section class="container quiz-section" id="quiz">
-        <h2>Programming Quiz</h2>
-        <p>Answer questions to test your knowledge.</p>
+            <button class="primary-btn"
+                onclick="showPage('courses')">
+                Continue Learning
+            </button>
 
-        <h3 id="level">Current Level: Beginner</h3>
-        <h3 id="question">What is Python?</h3>
-
-        <div id="options">
-            <button onclick="checkAnswer(0)">A programming language</button>
-            <button onclick="checkAnswer(1)">An operating system</button>
-            <button onclick="checkAnswer(2)">A web browser</button>
         </div>
 
-        <p id="result"></p>
-        <p id="score">Score: 0</p>
-        <button onclick="nextQuestion()" class="next-btn">Next Question</button>
     </section>
 
-    <section class="container" id="progress">
-        <h2>My Learning Progress</h2>
-        <div class="progress-card">
-            <h3 id="progressLevel">Beginner Level</h3>
-            <p id="progressScore">Quiz Score: 0</p>
-            <p id="progressStatus">Keep learning and practicing!</p>
+
+    <!-- COURSES PAGE -->
+    <section class="page" id="courses">
+
+        <div class="container">
+
+            <h1>Programming Courses</h1>
+
+            <p class="page-description">
+                Select a programming course to start learning.
+            </p>
+
+            <div class="course-grid">
+
+                <div class="course-card">
+                    <h2>Python</h2>
+                    <p>Learn Python programming from basics to advanced.</p>
+
+                    <span class="course-status">Available</span>
+
+                    <button onclick="openLesson('Python')">
+                        Start Course
+                    </button>
+                </div>
+
+                <div class="course-card">
+                    <h2>C++</h2>
+                    <p>Learn object-oriented programming with C++.</p>
+
+                    <span class="course-status coming-soon">
+                        Coming Soon
+                    </span>
+
+                    <button disabled>
+                        Coming Soon
+                    </button>
+                </div>
+
+                <div class="course-card">
+                    <h2>Java</h2>
+                    <p>Understand Java programming concepts.</p>
+
+                    <span class="course-status coming-soon">
+                        Coming Soon
+                    </span>
+
+                    <button disabled>
+                        Coming Soon
+                    </button>
+                </div>
+
+            </div>
+
+            <p id="lessonMessage"></p>
+
         </div>
+
     </section>
 
+
+    <!-- PYTHON CODING LAB PAGE -->
+    <section class="page" id="python-lab">
+
+        <div class="container">
+
+            <h1>Python Coding Lab</h1>
+
+            <p class="page-description">
+                Write Python code, execute it and understand errors.
+            </p>
+
+            <div class="python-editor">
+
+                <h3>Python Code Editor</h3>
+
+                <textarea
+                    id="pythonCode"
+                    rows="12"
+                    spellcheck="false"
+                    placeholder="Write your Python code here..."
+                >print("Hello, World!")</textarea>
+
+                <div class="editor-buttons">
+
+                    <button id="runCodeBtn"
+                        onclick="runPythonCode()">
+                        Run Code
+                    </button>
+
+                    <button id="clearCodeBtn"
+                        onclick="clearPythonCode()">
+                        Clear Code
+                    </button>
+
+                </div>
+
+                <h3>Output</h3>
+
+                <pre id="pythonOutput">Your output will appear here...</pre>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- QUIZ PAGE -->
+    <section class="page" id="quiz">
+
+        <div class="container">
+
+            <h1>Programming Quiz</h1>
+
+            <p class="page-description">
+                Test your programming knowledge and improve your skills.
+            </p>
+
+            <div class="quiz-section">
+
+                <div class="quiz-information">
+
+                    <h3 id="level">Question Level: Beginner</h3>
+
+                    <p>Choose the correct answer.</p>
+
+                </div>
+
+                <h2 id="question">What is Python?</h2>
+
+                <div id="options">
+
+                    <button onclick="checkAnswer(0)">
+                        A programming language
+                    </button>
+
+                    <button onclick="checkAnswer(1)">
+                        An operating system
+                    </button>
+
+                    <button onclick="checkAnswer(2)">
+                        A web browser
+                    </button>
+
+                </div>
+
+                <p id="result"></p>
+
+                <p id="score">Score: 0</p>
+
+                <button onclick="nextQuestion()" class="next-btn">
+                    Next Question
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
     <footer>
-        <p>© 2026 CodeLearn | Adaptive Learning Programming System</p>
+
+        <p>
+            © 2026 CodeLearn |
+            Adaptive Learning Programming System
+        </p>
+
     </footer>
 
+
     <script src="script.js"></script>
+
 </body>
 </html>

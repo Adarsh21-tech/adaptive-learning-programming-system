@@ -1,4 +1,5 @@
 
+/* GLOBAL */
 * {
     margin: 0;
     padding: 0;
@@ -8,96 +9,220 @@
 body {
     font-family: Arial, sans-serif;
     background: #f4f7fb;
-    color: #333;
-}
-
-.navbar {
-    background: #172554;
-    color: white;
-    padding: 20px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.navbar a {
-    color: white;
-    text-decoration: none;
-    margin-left: 20px;
-}
-
-.hero {
-    background: linear-gradient(120deg, #2563eb, #172554);
-    color: white;
-    text-align: center;
-    padding: 85px 20px;
-}
-
-.hero h1 {
-    font-size: 36px;
-    margin-bottom: 15px;
-}
-
-.hero p {
-    font-size: 18px;
-    margin-bottom: 25px;
-}
-
-.btn {
-    display: inline-block;
-    background: white;
-    color: #172554;
-    padding: 12px 25px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.container {
-    padding: 50px 8%;
-    text-align: center;
-}
-
-.container h2 {
-    margin-bottom: 25px;
-    color: #172554;
-}
-
-.courses {
-    display: flex;
-    justify-content: center;
-    gap: 25px;
-    flex-wrap: wrap;
-}
-
-.card {
-    background: white;
-    padding: 30px;
-    width: 260px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px #00000015;
-}
-
-.card h3 {
-    color: #2563eb;
-    margin-bottom: 15px;
-}
-
-.card p {
-    margin-bottom: 20px;
+    color: #1e293b;
+    line-height: 1.6;
 }
 
 button {
-    background: #2563eb;
-    color: white;
-    border: none;
-    padding: 11px 20px;
-    border-radius: 6px;
+    font-family: inherit;
     cursor: pointer;
+    border: none;
+    transition: 0.2s ease;
 }
 
-button:hover {
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* NAVIGATION */
+.navbar {
     background: #172554;
+    color: white;
+    padding: 16px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    color: white;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.nav-links button {
+    background: transparent;
+    color: white;
+    padding: 9px 13px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.nav-links button:hover {
+    background: #334780;
+}
+
+/* PAGE NAVIGATION */
+.page {
+    display: none;
+    min-height: 75vh;
+}
+
+.page.active {
+    display: block;
+}
+
+/* HOME HERO */
+.hero {
+    background: linear-gradient(120deg, #2563eb, #172554);
+    color: white;
+    padding: 90px 8%;
+}
+
+.hero-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.tagline {
+    color: #bfdbfe;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: 43px;
+    line-height: 1.25;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 17px;
+    max-width: 650px;
+    margin-bottom: 25px;
+    color: #e0e7ff;
+}
+
+.primary-btn,
+.secondary-btn {
+    padding: 12px 23px;
+    border-radius: 7px;
+    font-weight: bold;
+    margin: 5px 8px 5px 0;
+}
+
+.primary-btn {
+    background: white;
+    color: #172554;
+}
+
+.primary-btn:hover {
+    background: #dbeafe;
+}
+
+.secondary-btn {
+    background: #334780;
+    color: white;
+}
+
+.secondary-btn:hover {
+    background: #475d96;
+}
+
+/* COMMON CONTAINER */
+.container {
+    padding: 55px 8%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.container > h1,
+.container > h2 {
+    color: #172554;
+    margin-bottom: 12px;
+}
+
+.container > h1 {
+    font-size: 32px;
+}
+
+.page-description {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+/* HOME FEATURES */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.feature-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.feature-card h3 {
+    color: #2563eb;
+    margin-bottom: 10px;
+}
+
+/* COURSES */
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.course-card {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.course-card h2 {
+    color: #2563eb;
+    margin-bottom: 12px;
+}
+
+.course-card p {
+    color: #64748b;
+    margin-bottom: 18px;
+}
+
+.course-card button {
+    display: block;
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    padding: 11px;
+    border-radius: 6px;
+    margin-top: 15px;
+}
+
+.course-card button:hover:not(:disabled) {
+    background: #172554;
+}
+
+.course-status {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.coming-soon {
+    background: #f1f5f9;
+    color: #64748b;
 }
 
 #lessonMessage {
@@ -106,69 +231,243 @@ button:hover {
     font-weight: bold;
 }
 
-.quiz-section {
-    background: white;
-    margin: 20px auto;
-    border-radius: 12px;
-    max-width: 850px;
+/* DASHBOARD */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin: 30px 0;
 }
 
-.quiz-section h3 {
-    margin: 20px 0;
+.dashboard-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.dashboard-card h3 {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.dashboard-card p {
+    color: #2563eb;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+/* PYTHON CODING LAB */
+.python-editor {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #00000012;
+}
+
+.python-editor h3 {
+    color: #172554;
+    margin-bottom: 15px;
+}
+
+#pythonCode {
+    width: 100%;
+    min-height: 280px;
+    padding: 20px;
+    background: #111827;
+    color: #d1fae5;
+    border: 2px solid #334155;
+    border-radius: 8px;
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    line-height: 1.7;
+    resize: vertical;
+    outline: none;
+    tab-size: 4;
+}
+
+#pythonCode:focus {
+    border-color: #2563eb;
+}
+
+.editor-buttons {
+    display: flex;
+    gap: 12px;
+    margin: 18px 0 25px;
+}
+
+#runCodeBtn,
+#clearCodeBtn {
+    padding: 11px 22px;
+    border-radius: 6px;
+    color: white;
+    background: #2563eb;
+}
+
+#runCodeBtn:hover {
+    background: #172554;
+}
+
+#clearCodeBtn {
+    background: #64748b;
+}
+
+#clearCodeBtn:hover {
+    background: #475569;
+}
+
+#pythonOutput {
+    background: #111827;
+    color: #d1fae5;
+    padding: 20px;
+    min-height: 110px;
+    border-radius: 8px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-x: auto;
+}
+
+/* QUIZ */
+.quiz-section {
+    background: white;
+    max-width: 850px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #00000012;
+}
+
+.quiz-information {
+    background: #eff6ff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.quiz-information h3 {
+    color: #2563eb;
+}
+
+.quiz-section > h2 {
+    margin-bottom: 25px;
+    color: #172554;
 }
 
 #options {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    max-width: 350px;
-    margin: auto;
+    max-width: 500px;
 }
 
 #options button {
     width: 100%;
+    text-align: left;
+    background: #eff6ff;
+    color: #1e293b;
+    padding: 14px 18px;
+    border: 1px solid #dbeafe;
+    border-radius: 7px;
+}
+
+#options button:hover {
+    background: #dbeafe;
 }
 
 #result {
-    margin: 20px;
+    margin: 20px 0;
     font-weight: bold;
 }
 
+#score {
+    font-weight: bold;
+    color: #2563eb;
+}
+
 .next-btn {
-    margin-top: 15px;
+    margin-top: 20px;
+    background: #2563eb;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 7px;
 }
 
-.progress-card {
-    background: white;
-    padding: 30px;
-    max-width: 450px;
-    margin: auto;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px #00000015;
+.next-btn:hover {
+    background: #172554;
 }
 
-.progress-card p {
-    margin-top: 15px;
-}
-
+/* FOOTER */
 footer {
     background: #172554;
     color: white;
     text-align: center;
     padding: 20px;
+    margin-top: 30px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 800px) {
+    .feature-grid,
+    .course-grid,
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
 }
 
 @media (max-width: 600px) {
     .navbar {
         flex-direction: column;
-        gap: 15px;
+        padding: 16px;
     }
 
-    .navbar a {
-        margin: 5px;
+    .nav-links {
+        justify-content: center;
+    }
+
+    .nav-links button {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .hero {
+        padding: 60px 7%;
     }
 
     .hero h1 {
-        font-size: 27px;
+        font-size: 29px;
+    }
+
+    .container {
+        padding: 35px 6%;
+    }
+
+    .feature-grid,
+    .course-grid,
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .python-editor {
+        padding: 15px;
+    }
+
+    .editor-buttons {
+        flex-wrap: wrap;
+    }
+
+    #pythonCode {
+        font-size: 13px;
+    }
+
+    .quiz-section {
+        padding: 20px;
     }
 }
