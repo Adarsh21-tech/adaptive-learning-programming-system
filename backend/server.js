@@ -4,10 +4,13 @@ const cors = require("cors");
 require("dotenv").config();
 
 const app = express();
+const pythonRoutes = require("./routes/python");
 
 // Middleware
 app.use(cors());
 app.use(express.json());
+// Python Routes
+app.use("/api/python", pythonRoutes);
 
 // Test API
 app.get("/", (req, res) => {
