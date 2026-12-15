@@ -1025,7 +1025,7 @@ async function runPythonCode() {
     try {
 
         const response = await fetch(
-            "http://127.0.0.1:5000/api/python/run",
+            `${API_BASE_URL}/api/python/run`,
             {
                 method: "POST",
 
@@ -1086,3 +1086,388 @@ function clearPythonCode() {
 // ==========================================
 
 startQuiz();
+
+// ==========================================
+// 14. CODELEARN AUTHENTICATION & DATABASE
+// ==========================================
+
+// Automatically connect to Codespaces backend
+const API_BASE_URL = location.hostname.endsWith(".app.github.dev")
+    ? `${location.protocol}//${location.hostname.replace(/-\d+\.app\.github\.dev$/, "-5000.app.github.dev")}`
+    : "http://127.0.0.1:5000";
+
+let resultSaved = false;
+
+
+// ==========================================
+// 15. SHOW LOGIN / REGISTER FORMS
+// ==========================================
+
+function showLoginForm() {
+    document.getElementById("loginForm").classList.add("active");
+    document.getElementById("registerForm").classList.remove("active");
+    document.getElementById("authMessage").innerText = "";
+}
+
+function showRegisterForm() {
+    document.getElementById("registerForm").classList.add("active");
+    document.getElementById("loginForm").classList.remove("active");
+    document.getElementById("authMessage").innerText = "";
+}
+
+
+// ==========================================
+// 16. UPDATE NAVBAR AFTER LOGIN
+// ==========================================
+
+function updateAuthNavbar() {
+    const token = localStorage.getItem("codelearnToken");
+    const name = localStorage.getItem("codelearnName");
+
+    document.getElementById("loginNavBtn").style.display =
+        token ? "none" : "inline-block";
+
+    document.getElementById("logoutBtn").style.display =
+        token ? "inline-block" : "none";
+
+    document.getElementById("studentWelcome").innerText =
+        token ? "Welcome, " + name : "";
+}
+
+
+// ==========================================
+// 17. STUDENT REGISTRATION
+// ==========================================
+
+async function registerStudent() {
+    const name = document.getElementById("registerName").value.trim();
+    const email = document.getElementById("registerEmail").value.trim();
+    const password = document.getElementById("registerPassword").value;
+
+    const message = document.getElementById("authMessage");
+
+    if (!name || !email || !password) {
+        message.innerText = "Please fill all fields.";
+        return;
+    }
+
+    try {
+        message.innerText = "Creating your account...";
+
+        const response = await fetch(`${API_BASE_URL}/api/auth/register`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ name, email, password })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Registration failed.");
+        }
+
+        localStorage.setItem("codelearnToken", data.token);
+        localStorage.setItem("codelearnName", data.student.name);
+
+        updateAuthNavbar();
+
+        message.innerText = "Registration successful! Welcome to CodeLearn.";
+
+        document.getElementById("registerName").value = "";
+        document.getElementById("registerEmail").value = "";
+        document.getElementById("registerPassword").value = "";
+
+        setTimeout(() => showPage("dashboard"), 1000);
+
+    } catch (error) {
+        message.innerText = error.message;
+    }
+}
+
+
+// ==========================================
+// 18. STUDENT LOGIN
+// ==========================================
+
+async function loginStudent() {
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    const message = document.getElementById("authMessage");
+
+    if (!email || !password) {
+        message.innerText = "Please enter email and password.";
+        return;
+    }
+
+    try {
+        message.innerText = "Logging in...";
+
+        const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ email, password })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Login failed.");
+        }
+
+        localStorage.setItem("codelearnToken", data.token);
+        localStorage.setItem("codelearnName", data.student.name);
+
+        updateAuthNavbar();
+
+        message.innerText = "Login successful!";
+
+        document.getElementById("loginPassword").value = "";
+
+        await loadStudentProgress();
+
+        setTimeout(() => showPage("dashboard"), 700);
+
+    } catch (error) {
+        message.innerText = error.message;
+    }
+}
+
+
+// ==========================================
+// 19. STUDENT LOGOUT
+// ==========================================
+
+function logoutStudent() {
+    localStorage.removeItem("codelearnToken");
+    localStorage.removeItem("codelearnName");
+
+    updateAuthNavbar();
+
+    document.getElementById("authMessage").innerText =
+        "You have been logged out.";
+
+    showPage("home");
+}
+
+
+// ==========================================
+// 20. LOAD STUDENT PROGRESS FROM DATABASE
+// ==========================================
+
+async function loadStudentProgress() {
+    const token = localStorage.getItem("codelearnToken");
+
+    if (!token) {
+        document.getElementById("progressStatus").innerText =
+            "Please login to track your progress.";
+        return;
+    }
+
+    try {
+        const response = await fetch(`${API_BASE_URL}/api/progress/me`, {
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to load progress.");
+        }
+
+        const summary = data.summary;
+
+        document.getElementById("progressScore").innerText =
+            "Best Score: " + summary.bestScore;
+
+        document.getElementById("progressLevel").innerText =
+            "Beginner Level";
+
+        document.getElementById("progressStatus").innerText =
+            "Total Quiz Attempts: " + summary.totalAttempts +
+            " | Average Score: " + summary.averageScore;
+
+    } catch (error) {
+        document.getElementById("progressStatus").innerText =
+            "Unable to load progress. Please login again if your session expired.";
+    }
+}
+
+
+// ==========================================
+// 21. SAVE QUIZ RESULT TO DATABASE
+// 
+// ==========================================
+// 21. SAVE QUIZ PROGRESS TO DATABASE
+// ==========================================
+
+async function saveQuizProgress() {
+    const token = localStorage.getItem("codelearnToken");
+
+    const attemptedQuestions =
+        questionIndex + (answered ? 1 : 0);
+
+    if (!token) {
+        document.getElementById("result").innerText +=
+            " Please login to save your score.";
+        return;
+    }
+
+    if (attemptedQuestions < 1 || resultSaved) {
+        return;
+    }
+
+    resultSaved = true;
+
+    try {
+        const response = await fetch(`${API_BASE_URL}/api/progress/quiz`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                score: score,
+                totalQuestions: attemptedQuestions
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Could not save quiz result.");
+        }
+
+        document.getElementById("result").innerText +=
+            " Your score has been saved successfully!";
+
+        await loadStudentProgress();
+
+    } catch (error) {
+        resultSaved = false;
+
+        document.getElementById("result").innerText +=
+            " Score saving failed: " + error.message;
+    }
+}
+
+
+// ==========================================
+// 22. SUBMIT QUIZ ANYTIME
+// ==========================================
+
+async function submitQuizNow() {
+
+    const attemptedQuestions =
+        questionIndex + (answered ? 1 : 0);
+
+    if (attemptedQuestions < 1) {
+        document.getElementById("result").innerText =
+            "Please attempt at least one question before submitting.";
+        return;
+    }
+
+    if (resultSaved) return;
+
+    const confirmSubmit = confirm(
+        "You attempted " + attemptedQuestions +
+        " out of " + questionBank.length +
+        " questions. Do you want to submit your quiz?"
+    );
+
+    if (!confirmSubmit) return;
+
+    quizCompleted = true;
+
+    document.getElementById("options").style.display = "none";
+
+    document.getElementById("question").innerText =
+        "Quiz Submitted Successfully!";
+
+    document.getElementById("result").innerText =
+        "You attempted " + attemptedQuestions +
+        " out of " + questionBank.length + " questions.";
+
+    document.getElementById("score").innerText =
+        "Your Score: " + score;
+
+    const nextButton = document.querySelector(".next-btn");
+    if (nextButton) {
+        nextButton.style.display = "none";
+    }
+
+    const submitButton = document.getElementById("submitQuizBtn");
+    if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.innerText = "Submitted";
+    }
+
+    await saveQuizProgress();
+}
+
+
+// ==========================================
+// 23. CONNECT EXISTING QUIZ WITH DATABASE
+// ==========================================
+
+const originalStartQuiz = startQuiz;
+const originalNextQuestion = nextQuestion;
+
+startQuiz = function () {
+    resultSaved = false;
+
+    const options = document.getElementById("options");
+    if (options) options.style.display = "";
+
+    const nextButton = document.querySelector(".next-btn");
+    if (nextButton) nextButton.style.display = "";
+
+    const submitButton = document.getElementById("submitQuizBtn");
+    if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.innerText = "Submit Quiz";
+        submitButton.style.display = "";
+    }
+
+    originalStartQuiz();
+};
+
+nextQuestion = function () {
+    originalNextQuestion();
+
+    if (quizCompleted) {
+        saveQuizProgress();
+    }
+};
+
+
+// ==========================================
+// 24. CONNECT DASHBOARD WITH DATABASE
+// ==========================================
+
+const originalShowPage = showPage;
+
+showPage = function (pageId) {
+    originalShowPage(pageId);
+
+    if (pageId === "dashboard") {
+        loadStudentProgress();
+    }
+};
+
+
+// ==========================================
+// 25. INITIALIZE AUTHENTICATION
+// ==========================================
+
+updateAuthNavbar();
+
+if (localStorage.getItem("codelearnToken")) {
+    loadStudentProgress();
+}

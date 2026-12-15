@@ -5,3 +5,10 @@
 **/.env
 **/.env.*
 node_modules/
+
+# Local secrets and test files
+login-test.json
+script-backup.js
+
+# Local database files
+backend/data/*.db*
